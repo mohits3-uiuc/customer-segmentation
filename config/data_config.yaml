@@ -1,0 +1,235 @@
+# Data Configuration for Customer Segmentation Pipeline
+
+# SFTP Configuration
+sftp:
+  host: sftp.creditcard-provider.com
+  port: 22
+  username: segmentation_user
+  private_key_path: ~/.ssh/segmentation_key
+  remote_directory: /data/credit_card_transactions/
+  file_pattern: "transactions_*.csv"
+  
+# Data Schema Configuration  
+schema:
+  # Required columns in credit card data
+  required_columns:
+    - customer_id
+    - transaction_id
+    - transaction_date
+    - transaction_amount
+    - merchant_category
+    - merchant_name
+    - card_type
+    
+  # Optional columns
+  optional_columns:
+    - merchant_location
+    - transaction_time
+    - cashback_amount
+    - reward_points
+    
+  # Data types
+  dtypes:
+    customer_id: string
+    transaction_id: string
+    transaction_date: datetime
+    transaction_amount: float64
+    merchant_category: string
+    merchant_name: string
+    card_type: string
+    merchant_location: string
+    transaction_time: string
+    cashback_amount: float64
+    reward_points: int64
+
+# Category Mapping
+category_mapping:
+  # Grocery Category
+  grocery:
+    - "GROCERY STORES"
+    - "SUPERMARKETS"
+    - "FOOD MARKETS"
+    - "CONVENIENCE STORES"
+    
+  # Entertainment Category  
+  entertainment:
+    - "MOVIE THEATERS"
+    - "AMUSEMENT PARKS"
+    - "SPORTING EVENTS"
+    - "STREAMING SERVICES"
+    - "GAMING"
+    - "CONCERTS"
+    
+  # Travel Category
+  travel:
+    - "AIRLINES"
+    - "HOTELS"
+    - "CAR RENTAL"
+    - "TRAVEL AGENCIES"
+    - "CRUISE LINES"
+    - "TRANSPORTATION"
+    
+  # Education Category
+  education:
+    - "SCHOOLS"
+    - "COLLEGES"
+    - "ONLINE EDUCATION"
+    - "BOOKS"
+    - "EDUCATIONAL SUPPLIES"
+    
+  # Health Category
+  health_medical:
+    - "HOSPITALS"
+    - "MEDICAL SERVICES"
+    - "PHARMACIES"
+    - "DENTAL SERVICES"
+    - "OPTICAL SERVICES"
+    - "MEDICAL EQUIPMENT"
+    
+  # Pet Category
+  pet_treatment:
+    - "VETERINARY SERVICES"
+    - "PET STORES"
+    - "PET GROOMING"
+    - "PET BOARDING"
+    - "ANIMAL HOSPITALS"
+    
+  # Additional Categories
+  restaurants:
+    - "RESTAURANTS"
+    - "FAST FOOD"
+    - "BARS"
+    - "CAFES"
+    
+  shopping:
+    - "DEPARTMENT STORES"
+    - "CLOTHING STORES"
+    - "ELECTRONICS"
+    - "HOME IMPROVEMENT"
+    - "ONLINE RETAIL"
+    
+  utilities:
+    - "UTILITIES"
+    - "PHONE SERVICES"
+    - "INTERNET SERVICES"
+    - "INSURANCE"
+    
+  fitness:
+    - "GYMS"
+    - "FITNESS CENTERS"
+    - "SPORTS EQUIPMENT"
+    - "YOGA STUDIOS"
+
+# Data Processing Configuration
+processing:
+  # Aggregation periods
+  aggregation_periods:
+    - daily
+    - weekly
+    - monthly
+    - quarterly
+    
+  # Feature engineering windows
+  feature_windows:
+    short_term: 30  # days
+    medium_term: 90  # days
+    long_term: 365   # days
+    
+  # Spending thresholds
+  spending_thresholds:
+    low_value: 25.0
+    medium_value: 100.0
+    high_value: 500.0
+    very_high_value: 1000.0
+    
+  # Transaction frequency categories
+  frequency_categories:
+    rare: 1      # transactions per month
+    occasional: 5
+    regular: 15
+    frequent: 30
+    very_frequent: 60
+
+# Data Quality Rules
+data_quality:
+  # Missing value handling
+  missing_values:
+    customer_id: "fail"  # Cannot be missing
+    transaction_id: "fail"
+    transaction_date: "fail"
+    transaction_amount: "fail"
+    merchant_category: "impute"  # Can be imputed
+    merchant_name: "ignore"
+    
+  # Value ranges
+  value_ranges:
+    transaction_amount:
+      min: 0.01
+      max: 50000.0
+    cashback_amount:
+      min: 0.0
+      max: 1000.0
+    reward_points:
+      min: 0
+      max: 10000
+      
+  # Date ranges
+  date_ranges:
+    transaction_date:
+      earliest: "2020-01-01"
+      latest: "2026-12-31"
+      
+# File Processing
+file_processing:
+  # Supported file formats
+  supported_formats:
+    - csv
+    - parquet
+    - json
+    
+  # Chunk size for large files
+  chunk_size: 10000
+  
+  # Encoding
+  encoding: utf-8
+  
+  # Compression
+  compression: gzip
+  
+# Database Configuration
+database:
+  # Connection settings
+  connection:
+    host: localhost
+    port: 5432
+    database: segmentation
+    schema: public
+    
+  # Tables
+  tables:
+    raw_transactions: raw_credit_card_transactions
+    processed_features: customer_features
+    model_predictions: customer_segments
+    monitoring_metrics: model_monitoring
+    
+  # Batch sizes
+  batch_size:
+    insert: 1000
+    update: 500
+    
+# Logging Configuration
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log destinations
+  handlers:
+    console: true
+    file: true
+    cloudwatch: true
+    
+  # Log file settings
+  file_settings:
+    filename: logs/data_processing.log
+    max_bytes: 10485760  # 10MB
+    backup_count: 5

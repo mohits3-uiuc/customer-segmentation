@@ -1,0 +1,58 @@
+# AWS Configuration for Customer Segmentation Pipeline
+
+# AWS Account Settings
+aws:
+  region: us-east-1
+  profile: default
+  
+# S3 Configuration
+s3:
+  bucket_name: customer-segmentation-data
+  raw_data_prefix: raw-data/
+  processed_data_prefix: processed-data/
+  model_artifacts_prefix: models/
+  monitoring_data_prefix: monitoring/
+  
+# SageMaker Configuration
+sagemaker:
+  role: arn:aws:iam::123456789012:role/SageMakerExecutionRole
+  instance_type: ml.m5.xlarge
+  instance_count: 1
+  endpoint_config:
+    initial_instance_count: 1
+    instance_type: ml.m5.large
+    initial_variant_weight: 1
+  
+# Lambda Configuration
+lambda:
+  function_name: customer-segmentation-processor
+  runtime: python3.9
+  timeout: 900
+  memory: 1024
+  
+# API Gateway Configuration
+api_gateway:
+  stage_name: prod
+  throttle_burst_limit: 2000
+  throttle_rate_limit: 1000
+  
+# CloudWatch Configuration
+cloudwatch:
+  log_group_name: /aws/lambda/customer-segmentation
+  metric_namespace: CustomerSegmentation
+  retention_days: 14
+  
+# RDS Configuration
+rds:
+  instance_class: db.t3.micro
+  engine: postgres
+  engine_version: "13.7"
+  allocated_storage: 20
+  db_name: segmentation
+  username: admin
+  
+# ElastiCache Configuration (Redis)
+elasticache:
+  node_type: cache.t3.micro
+  num_cache_nodes: 1
+  engine_version: "7.0"

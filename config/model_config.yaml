@@ -1,0 +1,176 @@
+# Model Configuration for Customer Segmentation
+
+# Data Configuration
+data:
+  # Spending Categories
+  primary_categories:
+    - grocery
+    - entertainment
+    - travel
+    - education
+    - restaurants
+    - shopping
+    - utilities
+    
+  special_categories:
+    - pet_treatment
+    - health_medical
+    - fitness
+    - pharmacy
+    
+  # Feature Engineering
+  features:
+    - customer_id
+    - total_spending
+    - avg_transaction_amount
+    - transaction_frequency
+    - category_spending_ratios
+    - monthly_trends
+    - weekend_vs_weekday_ratio
+    - high_value_transaction_ratio
+    
+  # Data Quality Thresholds
+  quality_checks:
+    min_transactions_per_customer: 5
+    max_missing_values_ratio: 0.1
+    outlier_threshold_std: 3.0
+    min_spending_amount: 0.01
+
+# Model Training Configuration
+models:
+  # Random Forest Configuration
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    min_samples_leaf: 2
+    random_state: 42
+    n_jobs: -1
+    
+  # XGBoost Configuration  
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+    
+  # Neural Network Configuration
+  neural_network:
+    hidden_layers: [128, 64, 32]
+    activation: relu
+    dropout_rate: 0.3
+    batch_size: 32
+    epochs: 100
+    learning_rate: 0.001
+    early_stopping_patience: 10
+    
+  # Clustering Configuration
+  clustering:
+    n_clusters: 5
+    algorithm: kmeans
+    init: k-means++
+    max_iter: 300
+    random_state: 42
+
+# Customer Segmentation Labels
+segments:
+  0:
+    name: "Budget Conscious"
+    description: "Low spending across all categories, price-sensitive customers"
+    characteristics:
+      - Low total spending
+      - Focus on essentials (grocery, utilities)
+      - Infrequent high-value purchases
+    insurance_recommendations:
+      - Basic health plans
+      - Term life insurance
+      
+  1:
+    name: "Health & Wellness Focused"
+    description: "High spending on health, fitness, and medical categories"
+    characteristics:
+      - High health/medical spending
+      - Regular fitness/wellness purchases
+      - Health-conscious lifestyle
+    insurance_recommendations:
+      - Humana Health premium plans
+      - Wellness program benefits
+      - Health savings accounts
+      
+  2:
+    name: "Pet Enthusiasts"
+    description: "Significant spending on pet-related categories"
+    characteristics:
+      - High pet treatment spending
+      - Regular pet supply purchases
+      - Pet-focused lifestyle
+    insurance_recommendations:
+      - Trupanion Pet insurance
+      - Pet wellness plans
+      - Veterinary care coverage
+      
+  3:
+    name: "Entertainment & Travel"
+    description: "High discretionary spending on entertainment and travel"
+    characteristics:
+      - High entertainment spending
+      - Frequent travel expenses
+      - Lifestyle-focused purchases
+    insurance_recommendations:
+      - Travel insurance
+      - Lifestyle protection plans
+      - Premium life insurance
+      
+  4:
+    name: "Affluent Investors"
+    description: "High total spending with diverse category distribution"
+    characteristics:
+      - High total spending
+      - Diverse spending patterns
+      - Investment-oriented mindset
+    insurance_recommendations:
+      - JNL annuity products
+      - Pac Life investment plans
+      - Premium insurance packages
+
+# Evaluation Metrics
+evaluation:
+  clustering_metrics:
+    - silhouette_score
+    - davies_bouldin_score
+    - calinski_harabasz_score
+    
+  business_metrics:
+    - segment_size_distribution
+    - within_segment_spending_variance
+    - cross_segment_spending_difference
+    
+  thresholds:
+    min_silhouette_score: 0.3
+    max_davies_bouldin_score: 2.0
+    min_segment_size_ratio: 0.05
+
+# Model Monitoring
+monitoring:
+  drift_detection:
+    methods:
+      - kolmogorov_smirnov
+      - population_stability_index
+      - jensen_shannon_divergence
+    thresholds:
+      warning: 0.1
+      critical: 0.25
+      
+  performance_tracking:
+    metrics:
+      - prediction_accuracy
+      - segment_stability
+      - business_impact_metrics
+    frequency: daily
+    
+  retraining_triggers:
+    drift_threshold: 0.25
+    performance_degradation: 0.1
+    data_volume_increase: 2.0
